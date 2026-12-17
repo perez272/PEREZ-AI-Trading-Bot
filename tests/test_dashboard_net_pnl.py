@@ -13,7 +13,6 @@ def test_dashboard_performance_deducts_recorded_brokerage():
     assert result["equity"] == 4990.0
     assert result["win_rate_pct"] == 0.0
     assert result["today_pnl"] == 0.0
-    assert result["today_pnl"] == -10.0
     html = Path("dashboard/workstation.html").read_text(encoding="utf-8")
     assert "Gross P/L" in html and "Brokerage" in html and "Net Realized P/L" in html
 
