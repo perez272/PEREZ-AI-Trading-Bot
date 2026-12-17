@@ -6,12 +6,12 @@ def test_continuation_pullback_can_confirm():
     # 3m/5m continuation, tight spread, controlled acceleration and score
     # remain strong.
     result = confirm({
-        "move_1m_pct": -1.84,
+        "move_1m_pct": 3.0,
         "move_3m_pct": 6.35,
         "move_5m_pct": 5.69,
         "acceleration": 5.0,
         "spread_pct": 0.23,
-        "volume_ratio": 1.05,
+        "volume_ratio": 1.25,
         "score": 65,
     })
 

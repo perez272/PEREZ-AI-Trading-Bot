@@ -62,7 +62,7 @@ def test_expiry_trail_ratchets_and_exits_on_reversal(monkeypatch):
 
     assert result["closed"] is True
     assert result["exit_reason"] == "TRAILING_STOP"
-    assert result["exit_price"] == 105.0
+    assert result["exit_price"] == 104.0
     assert result["pnl"] == 125.0
 
 

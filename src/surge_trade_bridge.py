@@ -132,6 +132,23 @@ def _release_event(event_id: int) -> None:
         pass
 
 
+
+def _days_to_expiry_ist(raw_expiry: str) -> int | None:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    raw = str(raw_expiry or "").strip()
+    if not raw:
+        return None
+    today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    for fmt in ("%Y-%m-%d", "%d-%b-%y", "%d %b %y", "%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            d = datetime.strptime(raw.upper(), fmt).date()
+            return (d - today_ist).days
+        except ValueError:
+            continue
+    return None
+
+
 def evaluate_pending_surge(event: dict[str, Any]) -> dict[str, Any]:
     """Validate one persisted early event against a fresh Upstox quote."""
     symbol = str(event.get("symbol") or "").upper().strip()
@@ -151,6 +168,10 @@ def evaluate_pending_surge(event: dict[str, Any]) -> dict[str, Any]:
         }
     if _event_age(event) > MAX_EVENT_AGE_SECONDS:
         return {"eligible": False, "terminal": True, "reason": "STALE_EARLY_EVENT", "reasons": ["STALE_EARLY_EVENT"]}
+    max_dte = int(__import__("os").environ.get("SURGE_MAX_DAYS_TO_EXPIRY", "2"))
+    dte = _days_to_expiry_ist(expiry)
+    if dte is None or dte < 0 or dte > max_dte:
+        return {"eligible": False, "terminal": True, "reason": "OUTSIDE_EXPIRY_WINDOW", "reasons": ["OUTSIDE_EXPIRY_WINDOW"]}
     client = get_upstox_client()
     if not client.available():
         return {"eligible": False, "terminal": False, "reason": "UPSTOX_UNAVAILABLE", "reasons": ["UPSTOX_UNAVAILABLE"]}

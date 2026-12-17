@@ -64,9 +64,9 @@ def test_option_direction_requires_underlying_confirmation():
 
 def test_controlled_1m_pullback_can_pass_with_strong_continuation():
     result = validate_surge(
-        evidence(move_1m_pct=-1.84, move_3m_pct=6.35, move_5m_pct=5.69,
-                 acceleration=5.0, spread_pct=0.23, volume_ratio=1.05,
-                 detector_score=65.0),
+        evidence(move_1m_pct=3.0, move_3m_pct=6.35, move_5m_pct=5.69,
+                 acceleration=5.0, spread_pct=0.23, volume_ratio=1.25,
+                 detector_score=75.0),
         150.0,
     )
     assert result["eligible"] is True

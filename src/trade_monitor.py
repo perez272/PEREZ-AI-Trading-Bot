@@ -137,7 +137,7 @@ def monitor_trade(trade, current_price):
     elif current_price <= stop_loss:
         status = "STOP LOSS HIT"
         exit_reason = "TRAILING_STOP" if stop_loss > initial_stop else "STOP_LOSS"
-        exit_price = stop_loss
+        exit_price = min(stop_loss, current_price)
         trade["realized_pnl"] = round(realized + (exit_price - entry) * remaining, 2)
         trade["remaining_quantity"] = 0
         remaining = 0

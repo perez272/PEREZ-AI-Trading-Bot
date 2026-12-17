@@ -40,7 +40,7 @@ def confirm(event):
         points += 1
         reasons.append("ACCEPTABLE_SPREAD")
 
-    if volume >= 1.03:
+    if volume >= 1.20:
         points += 1
         reasons.append("VOLUME_SUPPORT")
 
@@ -55,6 +55,7 @@ def confirm(event):
         and m3 >= 3.0
         and m5 >= 3.0
         and spread <= 2.84
+        and 2.0 <= m1 <= 8.5
     )
 
     return {

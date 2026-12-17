@@ -89,7 +89,7 @@ def validate_surge(e: SurgeEvidence, max_premium: float) -> dict[str, Any]:
     # A controlled 1m pullback may be a valid continuation entry. The
     # independent confirmation gate below decides whether 3m/5m structure,
     # acceleration, spread and participation still support the move.
-    if e.detector_score >= 90.0 and e.move_5m_pct >= 6.0:
+    if (e.detector_score >= 90.0 and e.move_5m_pct >= 6.0) or (e.detector_score >= 80.0 and e.move_5m_pct >= 6.5):
         momentum_reasons.append("OVEREXTENDED_SURGE")
     reasons.extend(momentum_reasons)
 
@@ -102,8 +102,8 @@ def validate_surge(e: SurgeEvidence, max_premium: float) -> dict[str, Any]:
     reasons.extend(execution_reasons)
 
     scoring = calculate_surge_score(e)
-    if scoring["score"] < 55.0:
-        reasons.append("SURGE_SCORE_BELOW_55")
+    if scoring["score"] < 70.0:
+        reasons.append("SURGE_SCORE_BELOW_70")
 
     # Stage 4: independent continuation evidence. This existing, historically
     # derived confirmation model is now wired into the actual entry path.
